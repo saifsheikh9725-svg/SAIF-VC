@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import Admin from "./Admin";
 import {
   Search, MessageCircle, CircleDashed, Phone, Video, Paperclip, Smile,
   Mic, Send, MoreVertical, Plus, CheckCheck, Users, Settings, Lock,
@@ -14,7 +15,7 @@ const initialChats = [
   { id: 6, name: "Work Updates", initials: "WU", color: "#dce8f5", message: "New update available", time: "Sunday", unread: 0, group: true, messages: [{from:"them",text:"New update available",time:"Sunday"}] }
 ];
 
-export default function App() {
+function ChatApp() {
   const [chats, setChats] = useState(initialChats);
   const [activeId, setActiveId] = useState(1);
   const [tab, setTab] = useState("chats");
@@ -89,4 +90,9 @@ export default function App() {
     </section>
     {showNew&&<button className="overlay-close" onClick={()=>setShowNew(false)} aria-label="Close"><X/></button>}
   </main>;
+}
+
+
+export default function App() {
+  return window.location.pathname.startsWith("/admin") ? <Admin /> : <ChatApp />;
 }
